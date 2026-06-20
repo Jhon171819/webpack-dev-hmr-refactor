@@ -10,11 +10,11 @@
 const PERSISTENCE_CACHE_INVALIDATE_ERROR = (log, config) => {
 	if (config.run < 2) return;
 	const match =
-		/^\[webpack\.cache\.PackFileCacheStrategy\] Pack got invalid because of write to:(.+)$/.exec(
+		/^\[webpack\.cache\.PackFileCacheStrategy\] Manifest got invalid because of write to:(.+)$/.exec(
 			log
 		);
 	if (match) {
-		return `Pack got invalid because of write to: ${match[1].trim()}`;
+		return `Manifest got invalid because of write to: ${match[1].trim()}`;
 	}
 };
 const errorsFilter = [PERSISTENCE_CACHE_INVALIDATE_ERROR];

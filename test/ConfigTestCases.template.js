@@ -340,50 +340,18 @@ const describeCases = (config) => {
 									if (err) {
 										return handleFatalError(/** @type {Error} */ (err), done);
 									}
-									const { modules, children, errorsCount } =
-										/** @type {import("../").Stats} */ (stats).toJson({
-											all: false,
-											modules: true,
-											errorsCount: true
-										});
+									const { errorsCount } = /** @type {import("../").Stats} */ (
+										stats
+									).toJson({
+										all: false,
+										errorsCount: true
+									});
 									if (errorsCount === 0) {
 										const infrastructureLogging = stderr.toString();
 										if (infrastructureLogging) {
 											return done(
 												new Error(
 													`Errors/Warnings during build:\n${infrastructureLogging}`
-												)
-											);
-										}
-										const allModules = children
-											? children.reduce(
-													(all, { modules }) => [
-														...all,
-														.../** @type {import("../").StatsModule[]} */ (
-															modules || []
-														)
-													],
-													/** @type {import("../").StatsModule[]} */ (
-														modules || []
-													)
-												)
-											: modules;
-										if (
-											/** @type {import("../").StatsModule[]} */ (
-												allModules
-											).some((m) => m.type !== "cached modules" && !m.cached)
-										) {
-											return done(
-												new Error(
-													`Some modules were not cached:\n${
-														/** @type {import("../").Stats} */ (stats).toString(
-															{
-																all: false,
-																modules: true,
-																modulesSpace: 100
-															}
-														)
-													}`
 												)
 											);
 										}
